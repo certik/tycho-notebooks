@@ -2,7 +2,7 @@
 """Build the site into _build/site.
 
     pixi run build        # everything; downloads the four scanned volumes on first use
-    pixi run serve        # then open http://localhost:8000
+    pixi run serve        # then open the address it prints (port 8000, or the next free one)
 
 The steps can also be run one by one (each skips what is up to date):
 

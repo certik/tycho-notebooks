@@ -10,7 +10,7 @@ You need [pixi](https://pixi.sh). It installs everything else (Python, Tectonic 
 
 ```sh
 pixi run build      # first run: downloads the four scanned volumes (~125 MB) into book/
-pixi run serve      # http://localhost:8000
+pixi run serve      # prints the address: http://127.0.0.1:8000, or the next free port
 pixi run check      # links, anchors, page images; every figure of every table is in the HTML
 ```
 

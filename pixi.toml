@@ -23,6 +23,6 @@ fetch = { cmd = "python tools/build.py fetch", description = "Download the four 
 facsimiles = { cmd = "python tools/build.py facsimiles", description = "Typeset the page-by-page transcriptions with LaTeX" }
 build = { cmd = "python tools/build.py all", description = "Build the whole site into _build/site" }
 site = { cmd = "python tools/build.py site", description = "Rewrite the HTML only (after a full build)" }
-serve = { cmd = "python -m http.server 8000 --bind 127.0.0.1 --directory _build/site", description = "Serve the built site at http://localhost:8000" }
+serve = { cmd = "python tools/serve.py", description = "Serve the built site on localhost: port 8000, or the next free port if 8000 is taken" }
 check = { cmd = "python tools/check.py", description = "Check the built site: links, anchors, images, page pairing" }
 fonts = { cmd = "python tools/make_fonts.py", description = "Remake the web font subsets in web/static/fonts" }
