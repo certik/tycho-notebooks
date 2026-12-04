@@ -2196,7 +2196,7 @@ H.9 32' dant 4' 22", quantum 5 24 50, reſp. 2' 18" proportionaliter.
 | I Aſc. R. M. C.                     | 193 4     |      |
 | Aſc. R. ☉                           | 274 51 0  |      |
 | Locus ☉                             | 4 27 1 ♑  |      |
-| Ephemerides noſtræ dant             | 4 29 57⅓  |      |
+| Ephemerides noſtræ dant             | 4 29 57 ♑ |      |
 
 **II.**
 
