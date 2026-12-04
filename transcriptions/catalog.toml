@@ -1,0 +1,790 @@
+# The transcriptions, one entry per Markdown file.
+#
+# kind:       sun       the year's Sun section ("OBSERUATIONES SOLIS")
+#             moon      the year's Moon section ("OBSERUATIONES LUNÆ")
+#             sun-moon  a year (1576-1580) whose Sun and Moon readings are mixed with other records
+#             supplement  Sun and Moon readings found in the planet, star and comet sections
+#             figures   crops of the observational drawings (eclipse phases, configurations)
+#             editorial the editor's corrigenda that concern these pages
+#             context   instrument notes that the readings depend on
+#             notes     readings to check first: where the scan does not settle a figure
+# volume:     Tomus of the Opera omnia (10-13)
+# pages:      first and last printed page of a page-by-page transcription
+# facsimile:  true if the file follows the printed pages one by one, so that it can be
+#             typeset as a facsimile and set beside the scan (header_year and plain_first_page
+#             are then the running head of the typeset pages)
+
+[[doc]]
+file = "bookX_sun_moon_1576_raw.md"
+kind = "sun-moon"
+volume = 10
+years = [1576]
+title = "Sun and Moon, 1576"
+summary = "The first Hven records: a Moon–Mars observation of 22 February (year assigned by the editor) and the Sun of 14 and 24 December."
+
+[[doc]]
+file = "bookX_sun_moon_1577_raw.md"
+kind = "sun-moon"
+volume = 10
+years = [1577]
+title = "Sun and Moon, 1577"
+summary = "Sun and Moon readings of 1577, including the lunar eclipses of 2 April and 26 September."
+
+[[doc]]
+file = "bookXIII_moon_1577_comet_supplement.md"
+kind = "supplement"
+volume = 13
+years = [1577]
+title = "Sun and Moon in the comet record of 1577"
+summary = "Moon–comet distances of 13–14 November and a solar meridian altitude of 20 November."
+
+[[doc]]
+file = "bookXIII_comet_1577_instrument_context_p288.md"
+kind = "context"
+volume = 13
+years = [1577]
+title = "Instrument note to the 1577 comet record"
+summary = "The instrument-correction notice printed with the 1577 comet observations."
+
+[[doc]]
+file = "bookX_sun_moon_1578_raw.md"
+kind = "sun-moon"
+volume = 10
+years = [1578]
+title = "Sun and Moon, 1578"
+summary = "Meridian altitudes of the Sun, shadow-instrument readings, the solar diameter of 17 March and the lunar eclipse of 15–16 September."
+
+[[doc]]
+file = "bookX_sun_moon_1579_raw.md"
+kind = "sun-moon"
+volume = 10
+years = [1579]
+title = "Sun and Moon, 1579"
+summary = "Sun altitudes, the solar eclipse of 25 February and the Moon of 1579."
+
+[[doc]]
+file = "bookX_sun_moon_1580_raw.md"
+kind = "sun-moon"
+volume = 10
+years = [1580]
+title = "Sun and Moon, 1580"
+summary = "The lunar eclipse of 31 January, Moon–star and Sun–Venus observations, and the Sun of December 1580."
+
+[[doc]]
+file = "bookXIII_moon_1580_comet_supplement.md"
+kind = "supplement"
+volume = 13
+years = [1580]
+title = "Sun and Moon in the comet record of 1580"
+summary = "Lunar meridian passages, altitudes and solar clock settings made by the Hven assistants while observing the comet of 1580."
+
+[[doc]]
+file = "bookX_sun_1581_pp92-93.md"
+kind = "sun"
+volume = 10
+years = [1581]
+title = "Sun, 1581"
+pages = [92, 93]
+facsimile = true
+header_year = "1581"
+plain_first_page = true
+
+[[doc]]
+file = "bookX_moon_1581_pp94-103.md"
+kind = "moon"
+volume = 10
+years = [1581]
+title = "Moon, 1581"
+pages = [94, 104]
+facsimile = true
+header_year = "1581"
+summary = "Printed pp. 94–103, with the last clock and reference-star context on p. 104."
+
+[[doc]]
+file = "bookX_sun_moon_1581_supplement.md"
+kind = "supplement"
+volume = 10
+years = [1581]
+title = "Sun and Moon, 1581: supplement"
+summary = "Sunrises, solar azimuths and clock notes found in the planet and star sections of 1581."
+
+[[doc]]
+file = "bookX_sun_1582_pp130-135.md"
+kind = "sun"
+volume = 10
+years = [1582]
+title = "Sun, 1582"
+pages = [130, 135]
+facsimile = true
+header_year = "1582"
+plain_first_page = true
+
+[[doc]]
+file = "bookX_moon_1582_pp138-149.md"
+kind = "moon"
+volume = 10
+years = [1582]
+title = "Moon, 1582"
+pages = [138, 149]
+facsimile = true
+header_year = "1582"
+
+[[doc]]
+file = "bookX_sun_moon_1582_supplement.md"
+kind = "supplement"
+volume = 10
+years = [1582]
+title = "Sun and Moon, 1582: supplement"
+summary = "Sun–Venus and Moon–Venus series and solar clock reports among the planet observations of 1582."
+
+[[doc]]
+file = "bookX_sun_1583_pp231-236.md"
+kind = "sun"
+volume = 10
+years = [1583]
+title = "Sun, 1583"
+pages = [231, 236]
+facsimile = true
+header_year = "1583"
+plain_first_page = true
+
+[[doc]]
+file = "bookX_moon_1583_pp239-242.md"
+kind = "moon"
+volume = 10
+years = [1583]
+title = "Moon, 1583"
+pages = [239, 242]
+facsimile = true
+header_year = "1583"
+
+[[doc]]
+file = "bookX_sun_moon_1583_supplement.md"
+kind = "supplement"
+volume = 10
+years = [1583]
+title = "Sun and Moon, 1583: supplement"
+summary = "Moon–Jupiter and Moon–Venus observations and solar clock records among the planet observations of 1583."
+
+[[doc]]
+file = "bookX_sun_1584_pp289-297.md"
+kind = "sun"
+volume = 10
+years = [1584]
+title = "Sun, 1584"
+pages = [289, 297]
+facsimile = true
+header_year = "1584"
+plain_first_page = true
+
+[[doc]]
+file = "bookX_sun_1584_pp299-301.md"
+kind = "sun"
+volume = 10
+years = [1584]
+title = "Solar eclipse of 30 April 1584"
+pages = [299, 301]
+facsimile = true
+header_year = "1584"
+
+[[doc]]
+file = "bookX_moon_1584_pp302-305.md"
+kind = "moon"
+volume = 10
+years = [1584]
+title = "Moon, 1584"
+pages = [302, 305]
+facsimile = true
+header_year = "1584"
+
+[[doc]]
+file = "bookX_moon_1584_pp309-314.md"
+kind = "moon"
+volume = 10
+years = [1584]
+title = "Lunar eclipse of 7–8 November 1584"
+pages = [309, 314]
+facsimile = true
+header_year = "1584"
+
+[[doc]]
+file = "bookX_sun_moon_1584_supplement.md"
+kind = "supplement"
+volume = 10
+years = [1584]
+title = "Sun and Moon, 1584: supplement"
+summary = "Sun–Venus and Moon–Mercury observations and their clock context, printed pp. 314–344."
+
+[[doc]]
+file = "bookX_sun_1585_pp349-362.md"
+kind = "sun"
+volume = 10
+years = [1585]
+title = "Sun, 1585"
+pages = [349, 362]
+facsimile = true
+header_year = "1585"
+plain_first_page = true
+
+[[doc]]
+file = "bookX_moon_1585_pp363-377.md"
+kind = "moon"
+volume = 10
+years = [1585]
+title = "Moon, 1585"
+pages = [363, 377]
+facsimile = true
+header_year = "1585"
+
+[[doc]]
+file = "bookX_sun_moon_1585_supplement.md"
+kind = "supplement"
+volume = 10
+years = [1585]
+title = "Sun and Moon, 1585: supplement"
+summary = "Moon–Venus observations, September Sun–Venus series and November solar observations among the planets."
+
+[[doc]]
+file = "bookXIII_moon_1585_comet_supplement.md"
+kind = "supplement"
+volume = 13
+years = [1585]
+title = "The Moon in the comet record of 1585"
+summary = "Moonrise and a lunar altitude recorded while observing the comet of 1585."
+
+[[doc]]
+file = "bookX_hven_sun_moon_editorial.md"
+kind = "editorial"
+volume = 10
+years = [1585]
+title = "Editor's corrigenda, Tomus X"
+summary = "Dreyer's printed corrections and notes that concern the Sun and Moon pages of 1576–1590."
+
+[[doc]]
+file = "bookXI_sun_1586_pp01-18.md"
+kind = "sun"
+volume = 11
+years = [1586]
+title = "Sun, 1586"
+pages = [1, 18]
+facsimile = true
+header_year = "1586"
+plain_first_page = true
+
+[[doc]]
+file = "bookXI_moon_1586_pp19-29.md"
+kind = "moon"
+volume = 11
+years = [1586]
+title = "Moon, 1586 (I)"
+pages = [19, 29]
+facsimile = true
+header_year = "1586"
+summary = "21 January to 26 October 1586."
+
+[[doc]]
+file = "bookXI_moon_1586_pp30-47.md"
+kind = "moon"
+volume = 11
+years = [1586]
+title = "Moon, 1586 (II)"
+pages = [30, 47]
+facsimile = true
+header_year = "1586"
+summary = "Tycho's reductions of the earlier nights (“Loca Lunæ”), then the Moon from late October to 31 December 1586."
+
+[[doc]]
+file = "bookXI_sun_moon_1586_supplement.md"
+kind = "supplement"
+volume = 11
+years = [1586]
+title = "Sun and Moon, 1586: supplement"
+summary = "Moon–Venus and Sun–Venus distances with their clock context, from the planet sections of 1586."
+
+[[doc]]
+file = "bookXI_sun_1587_pp129-140.md"
+kind = "sun"
+volume = 11
+years = [1587]
+title = "Sun, 1587"
+pages = [129, 140]
+facsimile = true
+header_year = "1587"
+plain_first_page = true
+
+[[doc]]
+file = "bookXI_moon_1587_pp141-165.md"
+kind = "moon"
+volume = 11
+years = [1587]
+title = "Moon, 1587"
+pages = [141, 165]
+facsimile = true
+header_year = "1587"
+
+[[doc]]
+file = "bookXI_sun_moon_1587_supplement.md"
+kind = "supplement"
+volume = 11
+years = [1587]
+title = "Sun and Moon, 1587: supplement"
+summary = "Solar clock and reference-star records and Sun–Venus columns from the planet sections of 1587."
+
+[[doc]]
+file = "bookXI_observational_figures_1587.md"
+kind = "figures"
+volume = 11
+years = [1587]
+title = "Drawings, 1587"
+summary = "The lunar eclipse of 6 September and the Moon–planet and Moon–star configurations, as crops of the printed pages."
+
+[[doc]]
+file = "bookXI_sun_1588_pp244-253.md"
+kind = "sun"
+volume = 11
+years = [1588]
+title = "Sun, 1588"
+pages = [244, 253]
+facsimile = true
+header_year = "1588"
+plain_first_page = true
+
+[[doc]]
+file = "bookXI_moon_1588_pp254-267.md"
+kind = "moon"
+volume = 11
+years = [1588]
+title = "Moon, 1588"
+pages = [254, 267]
+facsimile = true
+header_year = "1588"
+
+[[doc]]
+file = "bookXI_sun_moon_1588_supplement.md"
+kind = "supplement"
+volume = 11
+years = [1588]
+title = "Sun and Moon, 1588: supplement"
+summary = "Sun–Venus series and solar columns from the planet sections of 1588."
+
+[[doc]]
+file = "bookXI_observational_figures_1588.md"
+kind = "figures"
+volume = 11
+years = [1588]
+title = "Drawings, 1588"
+summary = "24 phases of the solar eclipse of 16 February and 22 of the lunar eclipse of 2 March."
+
+[[doc]]
+file = "bookXI_sun_1589_pp311-325.md"
+kind = "sun"
+volume = 11
+years = [1589]
+title = "Sun, 1589"
+pages = [311, 325]
+facsimile = true
+header_year = "1589"
+plain_first_page = true
+
+[[doc]]
+file = "bookXI_moon_1589_pp325-326.md"
+kind = "moon"
+volume = 11
+years = [1589]
+title = "Moon, 1589"
+pages = [325, 326]
+facsimile = true
+header_year = "1589"
+summary = "The Moon of 7 and 8 September and 7 October 1589."
+
+[[doc]]
+file = "bookXI_sun_moon_1589_supplement.md"
+kind = "supplement"
+volume = 11
+years = [1589]
+title = "Sun and Moon, 1589: supplement"
+summary = "45 Sun–Venus distances with solar altitudes, azimuths, declinations and clock times."
+
+[[doc]]
+file = "bookXII_sun_1590_pp001-015.md"
+kind = "sun"
+volume = 12
+years = [1590]
+title = "Sun, 1590"
+pages = [1, 15]
+facsimile = true
+header_year = "1590"
+plain_first_page = true
+
+[[doc]]
+file = "bookXII_moon_1590_pp016-029.md"
+kind = "moon"
+volume = 12
+years = [1590]
+title = "Moon, 1590"
+pages = [16, 29]
+facsimile = true
+header_year = "1590"
+
+[[doc]]
+file = "bookXII_sun_moon_1590_supplement.md"
+kind = "supplement"
+volume = 12
+years = [1590]
+title = "Sun and Moon, 1590: supplement"
+summary = "Daytime Sun–Venus and solar series from the planet sections of 1590."
+
+[[doc]]
+file = "bookXIII_sun_moon_1590_comet_supplement.md"
+kind = "supplement"
+volume = 13
+years = [1590]
+title = "The Sun in the comet record of 1590"
+summary = "Solar hour angles and clock checks of 26 February, 2 March and 5 March 1590."
+
+[[doc]]
+file = "bookXII_observational_figures_1590.md"
+kind = "figures"
+volume = 12
+years = [1590]
+title = "Drawings, 1590"
+summary = "The solar eclipse of 21 July and the lunar eclipse of 30 December."
+
+[[doc]]
+file = "bookXII_sun_1591_pp106-117.md"
+kind = "sun"
+volume = 12
+years = [1591]
+title = "Sun, 1591"
+pages = [106, 117]
+facsimile = true
+header_year = "1591"
+plain_first_page = true
+
+[[doc]]
+file = "bookXII_moon_1591_pp118-126.md"
+kind = "moon"
+volume = 12
+years = [1591]
+title = "Moon, 1591"
+pages = [118, 126]
+facsimile = true
+header_year = "1591"
+
+[[doc]]
+file = "bookXII_sun_moon_1591_supplement.md"
+kind = "supplement"
+volume = 12
+years = [1591]
+title = "Sun and Moon, 1591: supplement"
+summary = "The Moon–Mars distance of 27 June with its Altair clock readings, and other clock variants."
+
+[[doc]]
+file = "bookXII_equatorial_arc_1591_pp182-183.md"
+kind = "context"
+volume = 12
+years = [1591]
+title = "Correcting the equatorial arc, 1591"
+summary = "Transit checks and the instruction for the equatorial arc of the great armillary sphere."
+
+[[doc]]
+file = "bookXII_observational_figures_1591.md"
+kind = "figures"
+volume = 12
+years = [1591]
+title = "Drawings, 1591"
+summary = "The solar eclipse of 10 July."
+
+[[doc]]
+file = "bookXII_sun_1592_pp184-187.md"
+kind = "sun"
+volume = 12
+years = [1592]
+title = "Sun, 1592"
+pages = [184, 187]
+facsimile = true
+header_year = "1592"
+plain_first_page = true
+
+[[doc]]
+file = "bookXII_moon_1592_pp188-211.md"
+kind = "moon"
+volume = 12
+years = [1592]
+title = "Moon, 1592"
+pages = [188, 211]
+facsimile = true
+header_year = "1592"
+
+[[doc]]
+file = "bookXII_sun_moon_1592_supplement.md"
+kind = "supplement"
+volume = 12
+years = [1592]
+title = "Sun and Moon, 1592: supplement"
+summary = "Sun–Venus and solar series from the planet sections of 1592."
+
+[[doc]]
+file = "bookXII_observational_figures_1592.md"
+kind = "figures"
+volume = 12
+years = [1592]
+title = "Drawings, 1592"
+summary = "The lunar eclipses of 14 June and 8 December, as seen at Hven."
+
+[[doc]]
+file = "bookXII_sun_1593_pp266-267.md"
+kind = "sun"
+volume = 12
+years = [1593]
+title = "Sun, 1593 (I)"
+pages = [266, 267]
+facsimile = true
+header_year = "1593"
+plain_first_page = true
+summary = "February to May 1593, with the report that the eclipse of 20 May was not seen."
+
+[[doc]]
+file = "bookXII_sun_1593_pp269-270.md"
+kind = "sun"
+volume = 12
+years = [1593]
+title = "Sun, 1593 (II)"
+pages = [269, 270]
+facsimile = true
+header_year = "1593"
+summary = "June to December 1593 (p. 268, a report from Zerbst, is not part of the Hven record)."
+
+[[doc]]
+file = "bookXII_moon_1593_pp270-271.md"
+kind = "moon"
+volume = 12
+years = [1593]
+title = "Moon, 1593"
+pages = [270, 271]
+facsimile = true
+header_year = "1593"
+
+[[doc]]
+file = "bookXII_sun_moon_1593_supplement.md"
+kind = "supplement"
+volume = 12
+years = [1593]
+title = "Sun and Moon, 1593: supplement"
+summary = "The Venus and reference-star session before the Moon–Venus distances of 8 September."
+
+[[doc]]
+file = "bookXII_sun_1594_pp311-315.md"
+kind = "sun"
+volume = 12
+years = [1594]
+title = "Sun, 1594"
+pages = [311, 315]
+facsimile = true
+header_year = "1594"
+plain_first_page = true
+
+[[doc]]
+file = "bookXII_moon_1594_pp316-331.md"
+kind = "moon"
+volume = 12
+years = [1594]
+title = "Moon, 1594"
+pages = [316, 331]
+facsimile = true
+header_year = "1594"
+
+[[doc]]
+file = "bookXII_sun_moon_1594_supplement.md"
+kind = "supplement"
+volume = 12
+years = [1594]
+title = "Sun and Moon, 1594: supplement"
+summary = "Solar limb settings of 10–11 December, the Moon–Mars configuration of 28 December and their clock columns."
+
+[[doc]]
+file = "bookXII_observational_figures_1594.md"
+kind = "figures"
+volume = 12
+years = [1594]
+title = "Drawings, 1594"
+summary = "The lunar eclipse of 19 October."
+
+[[doc]]
+file = "bookXII_sun_1595_pp363-373.md"
+kind = "sun"
+volume = 12
+years = [1595]
+title = "Sun, 1595"
+pages = [363, 373]
+facsimile = true
+header_year = "1595"
+plain_first_page = true
+
+[[doc]]
+file = "bookXII_moon_1595_pp374-419.md"
+kind = "moon"
+volume = 12
+years = [1595]
+title = "Moon, 1595"
+pages = [374, 419]
+facsimile = true
+header_year = "1595"
+summary = "The longest Moon section of the series: 46 printed pages. Page 374 opens with the end of the Sun section."
+
+[[doc]]
+file = "bookXII_sun_moon_1595_supplement.md"
+kind = "supplement"
+volume = 12
+years = [1595]
+title = "Sun and Moon, 1595: supplement"
+summary = "The solar series of 16–17 March, the sunrise of 21 May and the Moon–Mars alignment of 21 July."
+
+[[doc]]
+file = "bookXII_observational_figures_1595.md"
+kind = "figures"
+volume = 12
+years = [1595]
+title = "Drawings, 1595"
+summary = "The solar eclipse of 23 September and the lunar eclipses of 13 April and 8 October, as seen at Hven."
+
+[[doc]]
+file = "bookXIII_sun_1596_pp01-04.md"
+kind = "sun"
+volume = 13
+years = [1596]
+title = "Sun, 1596"
+pages = [1, 4]
+facsimile = true
+header_year = "1596"
+plain_first_page = true
+
+[[doc]]
+file = "bookXIII_moon_1596_pp05-24.md"
+kind = "moon"
+volume = 13
+years = [1596]
+title = "Moon, 1596"
+pages = [5, 24]
+facsimile = true
+header_year = "1596"
+
+[[doc]]
+file = "bookXIII_sun_moon_1596_supplement.md"
+kind = "supplement"
+volume = 13
+years = [1596]
+title = "Sun and Moon, 1596: supplement"
+summary = "An approximate solar altitude and reference and clock records from the planet sections of 1596."
+
+[[doc]]
+file = "bookXIII_observational_figures_1596.md"
+kind = "figures"
+volume = 13
+years = [1596]
+title = "Drawings, 1596"
+summary = "Thirteen phases of the lunar eclipse of 2 April and two Moon–object configurations."
+
+[[doc]]
+file = "bookXIII_sun_1597_pp78-79.md"
+kind = "sun"
+volume = 13
+years = [1597]
+title = "Sun, 1597"
+pages = [78, 79]
+facsimile = true
+header_year = "1597"
+plain_first_page = true
+summary = "January to March 1597, the last weeks at Hven."
+
+[[doc]]
+file = "bookXIII_moon_1597_pp79-82.md"
+kind = "moon"
+volume = 13
+years = [1597]
+title = "Moon, 1597"
+pages = [79, 82]
+facsimile = true
+header_year = "1597"
+
+[[doc]]
+file = "bookXIII_sun_1598_hven_pp120-121.md"
+kind = "sun"
+volume = 13
+years = [1598]
+title = "Solar eclipse of 25 February 1598, at Uraniborg"
+pages = [120, 121]
+facsimile = true
+header_year = "1598"
+summary = "Observed at Uraniborg by David Pedersen after Tycho had left Hven. Page 120 opens with another observer's account, which is not transcribed."
+
+[[doc]]
+file = "bookXIII_hven_sun_moon_editorial.md"
+kind = "editorial"
+volume = 13
+years = [1587]
+title = "Editor's corrigendum, Tomus XIII"
+summary = "The correction “pro imb. leg. limb.” for the Moon of 31 August 1587."
+
+[[doc]]
+file = "notes/bookXI_1586_uncertain_readings.md"
+kind = "notes"
+volume = 11
+years = [1586]
+title = "Readings to check, 1586"
+
+[[doc]]
+file = "notes/bookXI_1587_uncertain_readings.md"
+kind = "notes"
+volume = 11
+years = [1587]
+title = "Readings to check, 1587"
+
+[[doc]]
+file = "notes/bookXI_1588_uncertain_readings.md"
+kind = "notes"
+volume = 11
+years = [1588]
+title = "Readings to check, 1588"
+
+[[doc]]
+file = "notes/bookXII_1590_uncertain_readings.md"
+kind = "notes"
+volume = 12
+years = [1590]
+title = "Readings to check, 1590"
+
+[[doc]]
+file = "notes/bookXII_1591_uncertain_readings.md"
+kind = "notes"
+volume = 12
+years = [1591]
+title = "Readings to check, 1591"
+
+[[doc]]
+file = "notes/bookXII_1592_uncertain_readings.md"
+kind = "notes"
+volume = 12
+years = [1592]
+title = "Readings to check, 1592"
+
+[[doc]]
+file = "notes/bookXII_1594_uncertain_readings.md"
+kind = "notes"
+volume = 12
+years = [1594]
+title = "Readings to check, 1594"
+
+[[doc]]
+file = "notes/bookXII_1595_uncertain_readings.md"
+kind = "notes"
+volume = 12
+years = [1595]
+title = "Readings to check, 1595"
+
+[[doc]]
+file = "notes/bookXIII_1596_uncertain_readings.md"
+kind = "notes"
+volume = 13
+years = [1596]
+title = "Readings to check, 1596"

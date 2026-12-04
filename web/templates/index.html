@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Tycho Brahe’s observation notebooks{% endblock %}
+{% block bodyclass %}home{% endblock %}
+{% block main %}
+<section class="hero">
+  <p class="eyebrow">Thesaurus observationum · Uraniborg and Stjerneborg, Hven</p>
+  <h1>Tycho Brahe’s observation notebooks</h1>
+  <p class="lede">For twenty years Tycho Brahe and his assistants measured the Sun, the Moon, the planets and the stars on the island of Hven, night after night, and wrote every reading into their logs. This site gives the Latin of those logs, as J.&nbsp;L.&nbsp;E. Dreyer printed them in the <i>Opera omnia</i> (1923–1926), transcribed page by page, with each printed page beside its transcription.</p>
+  <dl class="stats">
+    <div><dt>Years</dt><dd>{{ stats.years }}</dd></div>
+    <div><dt>Documents</dt><dd>{{ stats.documents }}</dd></div>
+    <div><dt>Typeset facsimiles</dt><dd>{{ stats.facsimiles }}</dd></div>
+    <div><dt>Scanned pages shown</dt><dd>{{ stats.scan_pages | thousands }}</dd></div>
+  </dl>
+</section>
+
+<section class="cards">
+  <a class="card" href="read/bookXII_moon_1595_pp374-419.html">
+    <span class="card-k">Read</span>
+    <span class="card-t">The transcription beside the scan</span>
+    <span class="card-d">Each page marker opens the printed page it stands on; scroll, and the scan follows. Try the Moon of 1595.</span>
+  </a>
+  <a class="card" href="compare/bookXI_sun_1586_pp01-18.html">
+    <span class="card-k">Compare</span>
+    <span class="card-t">Printed page and typeset page</span>
+    <span class="card-d">The transcription is typeset with LaTeX, page for page, so that it can be checked against the scan at a glance.</span>
+  </a>
+  <a class="card" href="search.html">
+    <span class="card-k">Search</span>
+    <span class="card-t">Search the Latin</span>
+    <span class="card-d">Long ſ, æ, j and v are matched loosely: <i>Arcturus</i>, <i>diſtantia</i>, <i>Cor ♌</i>.</span>
+  </a>
+  <a class="card" href="about.html">
+    <span class="card-k">Sources</span>
+    <span class="card-t">The manuscripts, the edition, the scans</span>
+    <span class="card-d">Where Tycho’s logbooks are today, what Dreyer printed, and where to see both online.</span>
+  </a>
+</section>
+
+<section class="catalogue" aria-labelledby="cat-h">
+  <div class="section-head">
+    <h2 id="cat-h">The transcriptions, year by year</h2>
+    <p>The Sun and Moon observations made at Hven, from the first records of 1576 to the last weeks before Tycho left in March 1597 (and an eclipse his student observed there in 1598). <span class="legend"><span class="badge b-sun">Sun</span> <span class="badge b-moon">Moon</span> sections are transcribed page by page and typeset as a facsimile; <span class="badge b-supplement">Supplements</span> gather the Sun and Moon readings found among the planets, stars and comets.</span></p>
+  </div>
+  <div class="years">
+  {% for y in years %}
+    {% set ds = by_year[y] | rejectattr("kind", "equalto", "notes") | list %}
+    {% if ds %}
+    <section class="year" id="y{{ y }}">
+      <h3 class="year-h">{{ y }}</h3>
+      <ul class="doclist">
+      {% for d in ds %}
+        <li class="doc">
+          <span class="badge b-{{ d.kind }}">{{ d.label }}</span>
+          <div class="doc-body">
+            <div class="doc-line">
+              <a class="doc-t" href="read/{{ d.stem }}.html">{{ d.title }}</a>
+              <span class="doc-p">{{ d.page_range }}</span>
+              {% if d.facsimile %}<a class="doc-c" href="compare/{{ d.stem }}.html" title="The printed pages beside the typeset pages">compare pages</a>{% endif %}
+            </div>
+            {% if d.summary %}<p class="doc-s">{{ d.summary }}</p>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+      {% if notes_by_year.get(y) %}
+        <li class="doc doc-notes">
+          <span class="badge b-notes">Notes</span>
+          <div class="doc-body">
+            <div class="doc-line"><a class="doc-t" href="read/{{ notes_by_year[y].stem }}.html">{{ notes_by_year[y].title }}</a></div>
+            <p class="doc-s">Figures that the scan does not settle, listed for checking against another copy.</p>
+          </div>
+        </li>
+      {% endif %}
+      </ul>
+    </section>
+    {% endif %}
+  {% endfor %}
+  </div>
+</section>
+
+<section class="next">
+  <h2>Not yet transcribed</h2>
+  <p>The four volumes hold much more than the Sun and the Moon: the observations of 1563–1575 and of 1597–1601, made away from Hven; the planets, the fixed stars and the comets; and Tycho’s own reductions. The <a href="volumes.html">volumes page</a> maps every page and shows what has been transcribed so far; the <a href="inventory.html">inventory</a> says what each section contains.</p>
+</section>
+{% endblock %}

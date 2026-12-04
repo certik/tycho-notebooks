@@ -1,0 +1,87 @@
+# The four volumes of Dreyer's edition that hold Tycho's observation logs, as scanned by the
+# University of Toronto Libraries for the Internet Archive.  The build downloads each PDF once
+# into book/ (not kept in Git) and checks it against these checksums (the md5 and sha1 are the
+# ones archive.org publishes for the file).
+#
+# offset: PDF page = printed page + offset (constant through each volume; checked against all
+# 571 source locators in the transcriptions).
+
+[[volume]]
+number = 10
+roman = "X"
+thesaurus = "I"
+year = 1923
+covers = "1563–1585"
+places = "Leipzig, Rostock, Augsburg, Knudstrup and Herrevad; Hven from 1576"
+contents = "Dreyer's Prolegomena (on the manuscripts and earlier editions), then the observations of 1563–1585"
+identifier = "operaomniaedidit10brahuoft"
+pdf_pages = 484
+offset = 42
+bytes = 42861108
+md5 = "16ba345c719c9d06422366d2c5bcf6de"
+sha1 = "a103fbe27d1988a3683d97ef32f0ebc6b919eaa0"
+sha256 = "de057efccf0da18b3c42731ad8b699814a63b3ceb46a3f58f8663facb346bcd0"
+scan_library = "Robarts Library, University of Toronto"
+scan_sponsor = "University of Toronto"
+scan_date = "2009-02-10"
+ppi = 400
+
+[[volume]]
+number = 11
+roman = "XI"
+thesaurus = "II"
+year = 1924
+covers = "1586–1589"
+places = "Hven (Uraniborg and Stjerneborg)"
+contents = "The observations of 1586–1589, and Tycho's reduced catalogue of zodiacal stars"
+identifier = "operaomniaedidit11brahuoft"
+pdf_pages = 436
+offset = 14
+bytes = 34328641
+md5 = "0740f7d58d3b7158effcd80e6dc36257"
+sha1 = "2d079e4fc98f6fed3b3f7ca88cf7066d1a4e84f6"
+sha256 = "04225ddb6be0b75f0bf902fe396f76d1fd57446de9f289fcd991cfb14c34fa6c"
+scan_library = "Gerstein Library, University of Toronto"
+scan_sponsor = "Internet Archive"
+scan_date = "2009-02-13"
+ppi = 400
+
+[[volume]]
+number = 12
+roman = "XII"
+thesaurus = "III"
+year = 1925
+covers = "1590–1595"
+places = "Hven"
+contents = "The observations of 1590–1595"
+identifier = "operaomniaedidit12brahuoft"
+pdf_pages = 508
+offset = 14
+bytes = 27557116
+md5 = "8238c0eb7015a3406db05b411d5ea161"
+sha1 = "34affceb6b317cd1d75923019217c81c6f882cec"
+sha256 = "abd4b1f92db6aebe8b2b79e70ea0085964fae623c0bf256f6c8db9cb74310601"
+scan_library = "Gerstein Library, University of Toronto"
+scan_sponsor = "Internet Archive"
+scan_date = "2009-02-13"
+ppi = 500
+
+[[volume]]
+number = 13
+roman = "XIII"
+thesaurus = "IV"
+year = 1926
+covers = "1596–1601, and seven comets 1577–1596"
+places = "Hven until March 1597; then Wandsbek, Wittenberg, Prague and Benátky"
+contents = "The observations of 1596–1601 and the observations of seven comets"
+identifier = "operaomniaedidit13brahuoft"
+pdf_pages = 424
+offset = 18
+bytes = 21214251
+md5 = "67376363971e2da92498eb9a7f4eb2bd"
+sha1 = "387d75a51ec1dda4c30fe19c3c4a2b1e3737bffc"
+sha256 = "aa0883b3eee9645e0c30dbfcb63440b57f6bcde5f313f1eb658cec3aa58c1eb8"
+scan_library = "Gerstein Library, University of Toronto"
+scan_sponsor = "Internet Archive"
+scan_date = "2009-02-13"
+ppi = 400

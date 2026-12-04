@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Search · Tycho Brahe’s notebooks{% endblock %}
+{% block bodyclass %}search-page{% endblock %}
+{% block main %}
+<div class="prose wide">
+  <h1>Search the transcriptions</h1>
+  <form class="search-big" role="search" onsubmit="return false">
+    <input id="q" type="search" placeholder="e.g. Arcturus, diſtantia, Cor ♌, 23 Septembris" aria-label="Search" autofocus>
+  </form>
+  <p class="search-help">Letters are matched loosely, as the edition spells them: ſ = s, æ = ae, j = i, v = u, upper or lower case. Several words must all occur in the same section (a day, as a rule). Wrap words in quotes to find them side by side.</p>
+  <p id="search-status" class="muted" aria-live="polite">Loading the index…</p>
+  <ol id="results" class="results"></ol>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/search-index.js" defer></script><script src="{{ root }}assets/search.js" defer></script>{% endblock %}

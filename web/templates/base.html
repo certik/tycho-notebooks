@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %}</title>
+<meta name="description" content="Latin transcriptions of Tycho Brahe's observation logs (Thesaurus observationum, Opera omnia X–XIII), with the printed pages and a typeset facsimile side by side.">
+<link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}assets/style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="{{ root }}index.html" aria-label="Home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg>
+    <span class="brand-name">Tycho Brahe<span class="brand-sub">Observation notebooks</span></span>
+  </a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="{{ root }}index.html"{% if page_id == "index.html" %} aria-current="page"{% endif %}>Transcriptions</a>
+    <a href="{{ root }}volumes.html"{% if page_id == "volumes.html" %} aria-current="page"{% endif %}>Volumes</a>
+    <a href="{{ root }}conventions.html"{% if page_id == "conventions.html" %} aria-current="page"{% endif %}>How to read</a>
+    <a href="{{ root }}about.html"{% if page_id == "about.html" %} aria-current="page"{% endif %}>About</a>
+  </nav>
+  <form class="site-search" action="{{ root }}search.html" role="search">
+    <input name="q" type="search" placeholder="Search the Latin" aria-label="Search the transcriptions" autocomplete="off">
+  </form>
+  <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18V3z" fill="currentColor"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <p>Transcriptions of Tycho Brahe’s observation logs as printed in <i>Tychonis Brahe Dani Opera omnia</i>, ed. J. L. E. Dreyer, vols. X–XIII (Copenhagen, 1923–1926).
+  Scans: <a href="https://archive.org/details/operaomniaedidit10brahuoft">Internet Archive</a>, digitized by the University of Toronto Libraries.</p>
+  <p class="footer-links"><a href="{{ root }}about.html">About this edition</a> · <a href="{{ root }}conventions.html">Transcription conventions</a> · <a href="{{ root }}inventory.html">Inventory of the volumes</a> · Built {{ built }}</p>
+</footer>
+<script src="{{ root }}assets/app.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

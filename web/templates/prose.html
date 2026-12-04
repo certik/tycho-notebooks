@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Tycho Brahe’s notebooks{% endblock %}
+{% block bodyclass %}prose-page{% endblock %}
+{% block main %}
+<div class="prose-layout">
+  {% if toc %}
+  <nav class="toc" aria-label="On this page">
+    <div class="toc-inner">
+      <p class="toc-k">On this page</p>
+      <ol>{% for level, id, text in toc %}<li class="l{{ level }}"><a href="#{{ id }}">{{ text }}</a></li>{% endfor %}</ol>
+    </div>
+  </nav>
+  {% endif %}
+  <article class="prose">
+    <h1>{{ title }}</h1>
+    {{ body | safe }}
+  </article>
+</div>
+{% endblock %}

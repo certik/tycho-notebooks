@@ -1,0 +1,9 @@
+# the scanned volumes (downloaded by `pixi run fetch`, ~125 MB)
+/book/
+# build output and caches
+/_build/
+# pixi environment
+.pixi/
+__pycache__/
+*.pyc
+.DS_Store

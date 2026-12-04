@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Compare: {{ doc.title }} · Tycho Brahe’s notebooks{% endblock %}
+{% block bodyclass %}comparing{% endblock %}
+{% block main %}
+<div class="compare-head">
+  <div class="compare-title">
+    <p class="crumbs"><a href="{{ root }}index.html#y{{ doc.year }}">{{ doc.year }}</a> <span aria-hidden="true">›</span> <span class="badge b-{{ doc.kind }}">{{ doc.label }}</span></p>
+    <h1>{{ doc.title }}</h1>
+    <p class="doc-meta"><i>Opera omnia</i>, {{ doc.page_range }}. Left: the printed page, from the scan. Right: the same page typeset from the transcription.</p>
+  </div>
+  <div class="compare-tools">
+    <label class="tool">Page
+      <select id="jump" aria-label="Go to page">
+      {% for p in pairs %}<option value="p{{ p.printed }}">{{ p.printed }}</option>{% endfor %}
+      </select>
+    </label>
+    <span class="seg" role="group" aria-label="Show">
+      <button type="button" data-show="both" aria-pressed="true">Both</button>
+      <button type="button" data-show="scan" aria-pressed="false">Scan</button>
+      <button type="button" data-show="typeset" aria-pressed="false">Typeset</button>
+    </span>
+    <label class="tool">Size <input id="zoom" type="range" min="40" max="100" value="100" aria-label="Page size"></label>
+    <a class="btn" href="{{ root }}read/{{ doc.stem }}.html">Read the text</a>
+    <a class="btn" href="{{ root }}pdf/{{ doc.stem }}.scan.pdf">Scanned pages PDF</a>
+    <a class="btn" href="{{ root }}pdf/{{ doc.stem }}.pdf">Typeset PDF</a>
+    <a class="btn" href="{{ root }}tex/{{ doc.stem }}.tex" title="The LaTeX the typeset PDF was made from">LaTeX</a>
+  </div>
+</div>
+
+<div class="pairs" data-show="both">
+{% for p in pairs %}
+  <section class="pair" id="p{{ p.printed }}">
+    <h2 class="pair-h"><span>p. {{ p.printed }}</span>
+      <a href="{{ root }}read/{{ doc.stem }}.html#p{{ p.printed }}">text</a>
+      <a href="{{ p.archive }}" target="_blank" rel="noopener">archive.org ↗</a></h2>
+    <figure class="side side-scan">
+      <a href="{{ p.scan }}" target="_blank" rel="noopener"><img src="{{ p.scan }}" loading="lazy" decoding="async" width="1400" height="2080" alt="Tomus {{ doc.volume.roman }}, page {{ p.printed }}, from the scan"></a>
+      <figcaption>Printed page · Tomus {{ doc.volume.roman }}, p. {{ p.printed }} (PDF p. {{ p.pdf }})</figcaption>
+    </figure>
+    <figure class="side side-typeset">
+      {% for t in p.typeset %}
+      <a href="{{ t }}" target="_blank" rel="noopener"><img src="{{ t }}" loading="lazy" decoding="async" width="1400" height="2080" alt="Page {{ p.printed }} typeset from the transcription{% if loop.length > 1 %}, sheet {{ loop.index }}{% endif %}"></a>
+      {% else %}
+      <div class="no-typeset"><p>Nothing on this page is transcribed: the transcription leaves out pages of calculation and of other bodies. See the <a href="{{ root }}read/{{ doc.stem }}.html#p{{ p.printed }}">transcriber’s note</a>.</p></div>
+      {% endfor %}
+      <figcaption>Typeset from the transcription{% if p.typeset | length > 1 %} · runs over onto {{ p.typeset | length }} sheets{% endif %}</figcaption>
+    </figure>
+  </section>
+{% endfor %}
+</div>
+{% endblock %}

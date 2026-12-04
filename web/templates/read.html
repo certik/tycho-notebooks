@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.title }} · Tycho Brahe’s notebooks{% endblock %}
+{% block bodyclass %}reading{% endblock %}
+{% block main %}
+<div class="read-layout">
+  <nav class="toc" aria-label="Contents of this document">
+    <div class="toc-inner">
+      <p class="toc-k">Contents</p>
+      <ol>
+      {% for level, id, text in doc.rendered.toc %}
+        <li class="l{{ level }}"><a href="#{{ id }}">{{ text }}</a></li>
+      {% endfor %}
+      </ol>
+    </div>
+  </nav>
+
+  <article class="doc">
+    <header class="doc-head">
+      <p class="crumbs"><a href="{{ root }}index.html#y{{ doc.year }}">{{ doc.year }}</a> <span aria-hidden="true">›</span> <span class="badge b-{{ doc.kind }}">{{ doc.label }}</span></p>
+      <h1>{{ doc.title }}</h1>
+      <p class="doc-meta"><i>Opera omnia</i>, {{ doc.page_range }} · <a href="{{ doc.volume.details_url }}">scan on archive.org</a></p>
+      {% if doc.summary %}<p class="doc-summary">{{ doc.summary }}</p>{% endif %}
+      <div class="doc-actions">
+        {% if doc.facsimile %}
+        <a class="btn btn-primary" href="{{ root }}compare/{{ doc.stem }}.html">Compare pages</a>
+        <a class="btn" href="{{ root }}pdf/{{ doc.stem }}.pdf" title="The transcription typeset with LaTeX, page for page">Typeset PDF</a>
+        <a class="btn" href="{{ root }}pdf/{{ doc.stem }}.scan.pdf" title="The same pages from the scanned volume">Scanned pages PDF</a>
+        {% endif %}
+        <a class="btn" href="{{ root }}source/{{ doc.stem }}.html" title="The Markdown source of this transcription">Markdown</a>
+        {% if doc.rendered.notes %}
+        <label class="switch"><input type="checkbox" id="show-notes"><span>Transcriber’s notes ({{ doc.rendered.notes }})</span></label>
+        {% endif %}
+        {% if doc.rendered.pages %}
+        <label class="switch viewer-switch"><input type="checkbox" id="show-viewer" checked><span>Scan beside the text</span></label>
+        {% endif %}
+      </div>
+      {% if notes or siblings %}
+      <p class="related">
+        {% if notes %}<a href="{{ notes.stem }}.html">{{ notes.title }}</a>{% if siblings %} · {% endif %}{% endif %}
+        {% for s in siblings %}<a href="{{ s.stem }}.html">{{ s.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+      </p>
+      {% endif %}
+    </header>
+    <div class="tx{% if doc.kind == 'notes' %} tx-notes{% endif %}"{% if doc.kind != 'notes' %} lang="la"{% endif %}>
+{{ doc.rendered.html | safe }}
+    </div>
+  </article>
+
+  {% if doc.rendered.pages %}
+  <aside class="viewer" aria-label="The printed page">
+    <div class="viewer-bar">
+      <span class="viewer-label">&nbsp;</span>
+      <span class="seg" role="group" aria-label="Show">
+        <button type="button" data-mode="scan" aria-pressed="true">Scan</button>
+        {% if doc.facsimile %}<button type="button" data-mode="typeset" aria-pressed="false">Typeset</button>{% endif %}
+      </span>
+      <a class="viewer-ext viewer-open" href="#" target="_blank" rel="noopener" title="Open the image at full size">full size ↗</a>
+      <a class="viewer-ext viewer-ia" href="#" target="_blank" rel="noopener" title="This page in the Internet Archive’s reader">archive.org ↗</a>
+    </div>
+    <div class="viewer-body" title="Click to zoom">
+      <img alt="" decoding="async">
+    </div>
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}

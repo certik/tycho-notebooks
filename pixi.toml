@@ -1,0 +1,28 @@
+[workspace]
+name = "tycho-notebooks"
+version = "0.1.0"
+description = "Tycho Brahe's observation notebooks: Latin transcriptions of the Thesaurus observationum, with the printed scans and a typeset facsimile side by side"
+authors = ["Ondřej Čertík <ondrej@certik.us>"]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+
+[dependencies]
+python = ">=3.12,<3.14"
+tectonic = ">=0.17.0,<0.18"
+pypdf = ">=7.2.0,<8"
+pymupdf = ">=1.28.0,<3"
+pillow = ">=13.0.0,<14"
+mistletoe = ">=1.6.0,<2"
+markdown-it-py = ">=4.3.0,<5"
+jinja2 = ">=3.1.6,<4"
+fonttools = ">=4.69.1,<5"
+brotli-python = ">=1.2.1,<2"
+
+[tasks]
+fetch = { cmd = "python tools/build.py fetch", description = "Download the four scanned volumes into book/ and verify them" }
+facsimiles = { cmd = "python tools/build.py facsimiles", description = "Typeset the page-by-page transcriptions with LaTeX" }
+build = { cmd = "python tools/build.py all", description = "Build the whole site into _build/site" }
+site = { cmd = "python tools/build.py site", description = "Rewrite the HTML only (after a full build)" }
+serve = { cmd = "python -m http.server 8000 --bind 127.0.0.1 --directory _build/site", description = "Serve the built site at http://localhost:8000" }
+check = { cmd = "python tools/check.py", description = "Check the built site: links, anchors, images, page pairing" }
+fonts = { cmd = "python tools/make_fonts.py", description = "Remake the web font subsets in web/static/fonts" }

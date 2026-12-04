@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}The four volumes · Tycho Brahe’s notebooks{% endblock %}
+{% block bodyclass %}volumes-page{% endblock %}
+{% block main %}
+<div class="prose wide">
+  <h1>The four volumes</h1>
+  <p class="lede">Tycho’s observation logs fill volumes X–XIII of Dreyer’s <i>Opera omnia</i>, where they form the <i>Thesaurus observationum</i> in four tomes. The scans used here are the University of Toronto’s copies, digitized in February 2009 and kept by the Internet Archive. The build downloads each volume once and checks it against the checksum below.</p>
+  <p>In the maps each square is one page of the scan, front matter included. <span class="pg-key"><span class="pg t"></span> transcribed page by page</span> <span class="pg-key"><span class="pg s"></span> a page some Sun or Moon readings are taken from</span> <span class="pg-key"><span class="pg"></span> not yet transcribed</span>. Hover over a square to see the page; click it to open the transcription, or the page on archive.org.</p>
+
+  {% for n, v in vols.items() %}
+  <section class="volume" id="tomus-{{ v.roman }}">
+    <h2>Tomus {{ v.roman }} <span class="vol-sub">· <i>Thesaurus observationum</i> {{ v.thesaurus }} · {{ v.year }}</span></h2>
+    <div class="vol-grid">
+      <dl class="vol-facts">
+        <dt>Observations</dt><dd>{{ v.covers }}</dd>
+        <dt>Where</dt><dd>{{ v.places }}</dd>
+        <dt>Contents</dt><dd>{{ v.contents }}</dd>
+        <dt>Scan</dt><dd><a href="{{ v.details_url }}">archive.org/details/{{ v.identifier }}</a> · {{ v.pdf_pages }} pages · {{ v.ppi }} ppi · {{ v.scan_library }}, {{ v.scan_date }}</dd>
+        <dt>PDF</dt><dd><a href="{{ v.download_url }}">{{ v.identifier }}.pdf</a> ({{ (v.bytes / 1e6) | round(1) }} MB)</dd>
+        <dt>Pages</dt><dd>printed page + {{ v.offset }} = page of the PDF</dd>
+        <dt>sha256</dt><dd><code class="hash">{{ v.sha256 }}</code></dd>
+      </dl>
+      <div class="vol-docs">
+        <p class="vol-docs-k">Transcribed from this volume</p>
+        <ul>
+        {% for d in docs if d.volume.number == n and d.kind != "notes" %}
+          <li><a href="read/{{ d.stem }}.html">{{ d.title }}</a> <span class="muted">{{ d.page_range | replace("Tomus " ~ v.roman ~ ", ", "") }}</span></li>
+        {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="pagemap" role="list" aria-label="Pages of Tomus {{ v.roman }}">
+      {% for c in page_map[n] %}<a role="listitem" class="pg{% if c.c %} {{ c.c }}{% endif %}" href="{{ c.href }}" title="{{ c.title }}"></a>{% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+
+  <section>
+    <h2>The other volumes</h2>
+    <p>The <i>Opera omnia</i> has fifteen volumes (1913–1929). Volumes I–IX and XV are also on the Internet Archive from the same Toronto set: <a href="https://archive.org/details/operaomniaedidit01brahuoft">I</a>, <a href="https://archive.org/details/operaomniaedidit02brahuoft">II</a>, <a href="https://archive.org/details/operaomniaedidit03brahuoft">III</a>, <a href="https://archive.org/details/operaomniaedidit04brahuoft">IV</a>, <a href="https://archive.org/details/operaomniaedidit05brahuoft">V</a>, <a href="https://archive.org/details/operaomniaedidit06brahuoft">VI</a>, <a href="https://archive.org/details/operaomniaedidit07brahuoft">VII</a>, <a href="https://archive.org/details/operaomniaedidit08brahuoft">VIII</a>, <a href="https://archive.org/details/operaomniaedidit09brahuoft">IX</a>, <a href="https://archive.org/details/operaomniaedidit15brahuoft">XV</a>. Volumes II and III hold the <i>Astronomiae instauratae progymnasmata</i>, with Tycho’s catalogue of 777 stars; volume V holds the <i>Astronomiae instauratae mechanica</i>, his own account of the instruments named in these logs.</p>
+  </section>
+</div>
+{% endblock %}

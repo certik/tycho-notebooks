@@ -1,0 +1,190 @@
+\documentclass[11pt,twoside]{article}
+% Page size chosen to match the printed original (~17.3cm x 25.7cm).
+\usepackage[papersize={17.3cm,25.7cm},top=2cm,bottom=1.6cm,left=1.2cm,right=1.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{wasysym}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{ragged2e}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{pict2e}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\setlength{\columnsep}{0.7cm}
+% Thin vertical rule between the two text columns.
+\setlength{\columnseprule}{0.4pt}
+
+% Serif main font with a Renaissance feel.  By default EB Garamond, from the
+% TeX bundle, so that every machine typesets the same pages; with --hoefler,
+% Hoefler Text (shipped with macOS), with Palatino for the fractions.  The
+% original edition uses uniform-height (``lining'') figures, so we request
+% those explicitly.  FreeSerif supplies the vulgar fractions (⅙ ⅚ ⅛ … are not
+% in EB Garamond) and polytonic Greek.
+\ifdefined\tychohoefler
+  \setmainfont{Hoefler Text}[Ligatures=TeX,Numbers=Lining]
+  \newfontfamily\fractionfont{Palatino}
+  \newfontfamily\greekfont{Times New Roman}
+\else
+  \setmainfont{EBGaramond}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,
+    BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Numbers=Lining]
+  \newfontfamily\fractionfont{FreeSerif.otf}
+  \newfontfamily\greekfont{FreeSerif.otf}
+\fi
+
+\newunicodechar{½}{{\fractionfont ½}}
+\newunicodechar{¼}{{\fractionfont ¼}}
+\newunicodechar{¾}{{\fractionfont ¾}}
+\newunicodechar{⅓}{{\fractionfont ⅓}}
+\newunicodechar{⅔}{{\fractionfont ⅔}}
+\newunicodechar{⅕}{{\fractionfont ⅕}}
+\newunicodechar{⅙}{{\fractionfont ⅙}}
+\newunicodechar{⅚}{{\fractionfont ⅚}}
+\newunicodechar{⅛}{{\fractionfont ⅛}}
+\newunicodechar{⅜}{{\fractionfont ⅜}}
+\newunicodechar{⅝}{{\fractionfont ⅝}}
+\newunicodechar{⅞}{{\fractionfont ⅞}}
+\newunicodechar{ᴴ}{\textsuperscript{H}}
+% Superscript (modifier) letters used for abbreviations such as 4^{ta}, Sol^{is}.
+\newunicodechar{ʳ}{\textsuperscript{r}}
+\newunicodechar{ˡ}{\textsuperscript{l}}
+\newunicodechar{ˢ}{\textsuperscript{s}}
+\newunicodechar{ᴮ}{\textsuperscript{B}}
+\newunicodechar{ᴵ}{\textsuperscript{I}}
+\newunicodechar{ᴿ}{\textsuperscript{R}}
+\newunicodechar{ᵃ}{\textsuperscript{a}}
+\newunicodechar{ᵉ}{\textsuperscript{e}}
+\newunicodechar{ᵐ}{\textsuperscript{m}}
+\newunicodechar{ᵗ}{\textsuperscript{t}}
+\newunicodechar{ᵘ}{\textsuperscript{u}}
+\newunicodechar{ⁱ}{\textsuperscript{i}}
+\newunicodechar{ᵒ}{\textsuperscript{o}}
+\newunicodechar{ᵈ}{\textsuperscript{d}}
+\newunicodechar{ᶜ}{\textsuperscript{c}}
+\newunicodechar{ⁿ}{\textsuperscript{n}}
+\newunicodechar{ᵛ}{\textsuperscript{v}}
+\newunicodechar{ᵇ}{\textsuperscript{b}}
+\newunicodechar{ᵖ}{\textsuperscript{p}}
+\newunicodechar{ᵏ}{\textsuperscript{k}}
+\newunicodechar{ʰ}{\textsuperscript{h}}
+\newunicodechar{ᶠ}{\textsuperscript{f}}
+\newunicodechar{ᵍ}{\textsuperscript{g}}
+\newunicodechar{ᴹ}{\textsuperscript{M}}
+% Greek words: Hoefler Text has no polytonic Greek; facsimile.py wraps
+% runs of Greek letters in \greekfont (defined with the main font above).
+
+% Astronomical / planetary symbols: redirect Unicode code points to
+% wasysym glyphs so the body font does not need to carry them.
+\newunicodechar{☉}{\astrosun}
+\newunicodechar{☾}{\leftmoon}
+\newunicodechar{☽}{\rightmoon}
+\newunicodechar{☿}{\mercury}
+\newunicodechar{♀}{\venus}
+\newunicodechar{♂}{\mars}
+\newunicodechar{♃}{\jupiter}
+\newunicodechar{♄}{\saturn}
+\newunicodechar{♅}{\uranus}
+\newunicodechar{♆}{\neptune}
+\newunicodechar{♈}{\aries}
+\newunicodechar{♉}{\taurus}
+\newunicodechar{♊}{\gemini}
+\newunicodechar{♋}{\cancer}
+\newunicodechar{♌}{\leo}
+\newunicodechar{♍}{\virgo}
+\newunicodechar{♎}{\libra}
+\newunicodechar{♏}{\scorpio}
+\newunicodechar{♐}{\sagittarius}
+\newunicodechar{♑}{\capricornus}
+\newunicodechar{♒}{\aquarius}
+\newunicodechar{♓}{\pisces}
+\newunicodechar{△}{\ensuremath{\triangle}}
+\newunicodechar{☍}{\opposition}
+\newunicodechar{☌}{\conjunction}
+\newunicodechar{☊}{\ascnode}
+\newunicodechar{☋}{\descnode}
+\newunicodechar{□}{\ensuremath{\square}}
+\newunicodechar{✶}{\ensuremath{\ast}}
+
+% Layout tuning to approximate the original 19th-century typesetting.
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\linespread{0.98}
+\renewcommand{\arraystretch}{0.75}
+\frenchspacing
+\raggedbottom
+
+% Running header: year centered, page number in the outer corner,
+% no rule, no bottom footer — matching the 19th-century edition.
+\usepackage{fancyhdr}
+% Each PDF page records its printed page number under the key /TychoPage
+% (written with the running header at shipout), so that every typeset page
+% can be paired with the scan of the same printed page.
+\newcommand{\tychopagemark}{\special{pdf:put @thispage << /TychoPage (\thepage) >>}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small __YEAR__\tychopagemark}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Style for the very first page of a section (chapter opening): page
+% number in outer corner only, no centred year in the header.
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \fancyhead[LE,RO]{\small\thepage\tychopagemark}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+% Dated section header ("DIE 22 JANUARII.") — plain centred capitals,
+% matching the original printing (no small-caps transformation).
+\newcommand{\dateheading}[1]{%
+  \par\vspace{0.15\baselineskip}%
+  {\centering #1\par}%
+  \vspace{0.05\baselineskip}\noindent\ignorespaces}
+
+% Italic centred sub-heading (used for things like "Inquiſitio loci ☾.").
+\newcommand{\italicheading}[1]{%
+  \par\vspace{0.05\baselineskip}%
+  {\centering\textit{#1}\par}%
+  \vspace{0.05\baselineskip}\noindent\ignorespaces}
+
+% Spanning title ("OBSERUATIONES LUNÆ."): printed centred, breaks out
+% of the two-column layout so it stretches across the full page width.
+\newcommand{\spanningtitle}[1]{%
+  \par\vspace{0.7\baselineskip}%
+  {\centering\large #1\par}%
+  \vspace{0.4\baselineskip}}
+
+% Sub-spanning title (used for level-2 headings, e.g.
+% "OBSERUATIONES SOLIS." underneath the main "OBSERUATIONES ANNI 1586.").
+% Same spanning behaviour but printed at the body font size.
+\newcommand{\spanningsubtitle}[1]{%
+  \par\vspace{0.2\baselineskip}%
+  {\centering #1\par}%
+  \vspace{0.3\baselineskip}}
+
+% Observation-row: a single logical line of label-value data.  These
+% render one per row, so the \multicols environment can freely split
+% between rows when flowing from column one to column two.
+\newcommand{\obsrow}[2]{%
+  \noindent #1\nobreak\hfill\makebox[0pt][r]{#2}\par}
+
+% Footnote-style paragraph (small, hanging indent), rendered inline
+% because the transcript already places notes where they appear.
+\newcommand{\footpara}[1]{%
+  \par\vspace{0.2\baselineskip}%
+  {\small\hangindent=1.2em\hangafter=1 #1\par}%
+  \vspace{0.2\baselineskip}\noindent\ignorespaces}
+
+% Placeholder for a drawing in the original (eclipse phase sketches
+% etc.): an empty circle of roughly the printed size.  Written in the
+% Markdown as the code span `\fig`.
+\newcommand{\fig}{\raisebox{-0.9cm}{\setlength{\unitlength}{1cm}\begin{picture}(2.1,2.1)\put(1.05,1.05){\circle{2}}\end{picture}}}
+
+\begin{document}
+\setcounter{page}{__START_PAGE__}
+__FIRST_PAGE_STYLE__

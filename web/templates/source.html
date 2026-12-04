@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Source: {{ doc.title }} · Tycho Brahe’s notebooks{% endblock %}
+{% block bodyclass %}source-page{% endblock %}
+{% block main %}
+<div class="prose wide">
+  <p class="crumbs"><a href="{{ root }}index.html#y{{ doc.year }}">{{ doc.year }}</a> <span aria-hidden="true">›</span> <a href="{{ root }}read/{{ doc.stem }}.html">{{ doc.title }}</a></p>
+  <h1>Markdown source</h1>
+  <p class="doc-meta"><code>transcriptions/{{ doc.file }}</code> · <a href="{{ root }}md/{{ doc.file }}" download>download</a> · {{ source.count("\n") + 1 }} lines</p>
+  <pre class="source" lang="la"><code>{{ source }}</code></pre>
+</div>
+{% endblock %}
