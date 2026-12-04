@@ -40,4 +40,4 @@ Fractions ½ ¼ ¾ ⅓ ⅔ ⅙ ⅚ ⅛ ⅜ ⅝ ⅕ ⅞ ⅒ are written as Unicod
 
 ## The scans
 
-`sources/volumes.toml` pins each volume by its archive.org identifier and sha256. If a better scan of a volume becomes available (Tomus XIII loses many small fractions in this one), add it as a new source rather than replacing the file, so that existing page references stay valid.
+`sources/volumes.toml` pins each volume by its archive.org identifier and sha256. If a better scan of a volume becomes available (Tomus XIII loses many small fractions in this one), add it as a new source, attached to a new release, rather than replacing the file, so that existing page references stay valid.

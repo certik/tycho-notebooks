@@ -21,6 +21,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 import tomllib
@@ -157,6 +158,18 @@ def compress_ranges(nums: list[int]) -> str:
     return ("p. " if len(nums) == 1 else "pp. ") + ", ".join(out)
 
 
+def mirror() -> dict:
+    """The release of this repository that holds a copy of the volumes (sources/volumes.toml)."""
+    return tomllib.loads((ROOT / "sources" / "volumes.toml").read_text()).get("mirror", {})
+
+
+def mirror_url(vol: "Volume") -> str | None:
+    m = mirror()
+    if not m:
+        return None
+    return f"https://github.com/{m['repository']}/releases/download/{m['release']}/{vol.identifier}.pdf"
+
+
 def load() -> tuple[dict[int, Volume], list[Doc]]:
     vols = {v["number"]: Volume(**v) for v in tomllib.loads((ROOT / "sources" / "volumes.toml").read_text())["volume"]}
     docs = []
@@ -202,6 +215,36 @@ def verified(vol: Volume) -> bool:
     return True
 
 
+def _download(url: str, dst: Path) -> None:
+    req = urllib.request.Request(url, headers={"User-Agent": "tycho-notebooks build"})
+    with urllib.request.urlopen(req, timeout=60) as r, dst.open("wb") as f:
+        shutil.copyfileobj(r, f, 1 << 20)
+
+
+def _gh_download(vol: Volume, dst: Path) -> None:
+    """The release asset through the GitHub CLI: works while the repository is private."""
+    m = mirror()
+    gh = shutil.which("gh")
+    if not m or gh is None:
+        raise OSError("no GitHub CLI")
+    r = subprocess.run([gh, "release", "download", m["release"], "--repo", m["repository"],
+                        "--pattern", f"{vol.identifier}.pdf", "--output", str(dst), "--clobber"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise OSError(r.stderr.strip().splitlines()[-1] if r.stderr.strip() else f"gh exited {r.returncode}")
+
+
+def sources(vol: Volume, from_dir: Path | None):
+    """Where a volume can come from, in order: a local directory, our release, the Internet Archive."""
+    if from_dir is not None:
+        yield f"copying from {from_dir}", lambda dst: shutil.copyfile(from_dir / vol.path.name, dst)
+    url = mirror_url(vol)
+    if url:
+        yield f"downloading {url}", lambda dst: _download(url, dst)
+        yield f"downloading release {mirror()['release']} with the GitHub CLI", lambda dst: _gh_download(vol, dst)
+    yield f"downloading {vol.download_url}", lambda dst: _download(vol.download_url, dst)
+
+
 def fetch(vols: dict[int, Volume], from_dir: Path | None = None) -> None:
     BOOK.mkdir(exist_ok=True)
     for v in vols.values():
@@ -211,17 +254,23 @@ def fetch(vols: dict[int, Volume], from_dir: Path | None = None) -> None:
         if v.path.is_symlink():
             v.path.unlink()
         part = v.path.with_suffix(".part")
-        if from_dir is not None and (from_dir / v.path.name).exists():
-            log(f"book/{v.path.name}: copying from {from_dir}")
-            shutil.copyfile(from_dir / v.path.name, part)
-        else:
-            log(f"book/{v.path.name}: downloading {v.download_url} ({v.bytes / 1e6:.0f} MB)")
-            req = urllib.request.Request(v.download_url, headers={"User-Agent": "tycho-notebooks build"})
-            with urllib.request.urlopen(req) as r, part.open("wb") as f:
-                shutil.copyfileobj(r, f, 1 << 20)
-        if sha256_file(part) != v.sha256:
+        failures = []
+        for what, get in sources(v, from_dir):
+            log(f"book/{v.path.name}: {what} ({v.bytes / 1e6:.0f} MB)")
+            try:
+                get(part)
+            except (OSError, ValueError) as e:      # unreachable, not found, no access
+                failures.append(f"{what}: {e}")
+                log(f"  failed: {e}")
+                part.unlink(missing_ok=True)
+                continue
+            if sha256_file(part) == v.sha256:
+                break
+            failures.append(f"{what}: wrong sha256")
+            log("  failed: the file does not match its sha256 in sources/volumes.toml")
             part.unlink()
-            raise SystemExit(f"{v.path.name}: checksum does not match sources/volumes.toml")
+        else:
+            raise SystemExit(f"{v.path.name}: could not be fetched:\n  " + "\n  ".join(failures))
         part.replace(v.path)
         verified(v)
         log(f"book/{v.path.name}: ok")
@@ -546,7 +595,7 @@ def site(vols: dict[int, Volume], docs: list[Doc]) -> None:
     for name in ("about", "conventions", "inventory"):
         title, body, toc = content_page(name)
         page("prose.html", f"{name}.html", title=title, body=body, toc=toc, name=name)
-    page("volumes.html", "volumes.html", page_map=page_map(vols, docs))
+    page("volumes.html", "volumes.html", page_map=page_map(vols, docs), mirror_url=mirror_url)
     page("search.html", "search.html")
     for doc in docs:
         page("source.html", f"source/{doc.stem}.html", root="../", doc=doc,

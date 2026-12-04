@@ -6,6 +6,12 @@
 # offset: PDF page = printed page + offset (constant through each volume; checked against all
 # 571 source locators in the transcriptions).
 
+# Our copy of the same four files, attached to a release of this repository.  `pixi run fetch`
+# tries it first and falls back to the Internet Archive.
+[mirror]
+repository = "certik/tycho-notebooks"
+release = "scans-v1"
+
 [[volume]]
 number = 10
 roman = "X"

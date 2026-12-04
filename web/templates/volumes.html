@@ -16,7 +16,7 @@
         <dt>Where</dt><dd>{{ v.places }}</dd>
         <dt>Contents</dt><dd>{{ v.contents }}</dd>
         <dt>Scan</dt><dd><a href="{{ v.details_url }}">archive.org/details/{{ v.identifier }}</a> · {{ v.pdf_pages }} pages · {{ v.ppi }} ppi · {{ v.scan_library }}, {{ v.scan_date }}</dd>
-        <dt>PDF</dt><dd><a href="{{ v.download_url }}">{{ v.identifier }}.pdf</a> ({{ (v.bytes / 1e6) | round(1) }} MB)</dd>
+        <dt>PDF</dt><dd><a href="{{ v.download_url }}">{{ v.identifier }}.pdf</a> ({{ (v.bytes / 1e6) | round(1) }} MB){% if mirror_url(v) %} · <a href="{{ mirror_url(v) }}">our copy</a>{% endif %}</dd>
         <dt>Pages</dt><dd>printed page + {{ v.offset }} = page of the PDF</dd>
         <dt>sha256</dt><dd><code class="hash">{{ v.sha256 }}</code></dd>
       </dl>

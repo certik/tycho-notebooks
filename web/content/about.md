@@ -71,7 +71,7 @@ The four volumes used here were scanned by the **University of Toronto Libraries
 [XI](https://archive.org/details/operaomniaedidit11brahuoft) ·
 [XII](https://archive.org/details/operaomniaedidit12brahuoft) ·
 [XIII](https://archive.org/details/operaomniaedidit13brahuoft).
-The [volumes page](volumes.html) gives their checksums, the offset between the printed page and the page of the PDF, and a map of every page. On a printed page of Tomus XII, the scan's page is the printed page + 14. Every page marker on this site links to that page in the Internet Archive's reader.
+A byte-identical copy of the four PDFs is kept with the project's source code. The [volumes page](volumes.html) gives their checksums, the offset between the printed page and the page of the PDF, and a map of every page. On a printed page of Tomus XII, the scan's page is the printed page + 14. Every page marker on this site links to that page in the Internet Archive's reader.
 
 The scans of Tomus XIII are binarized, and many small fractions have faded in them; the [notes on readings to check](read/bookXIII_1596_uncertain_readings.html) list them. Another copy of the printed volume would settle most of them.
 

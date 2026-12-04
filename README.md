@@ -9,7 +9,7 @@ So far: every Sun and Moon observation made at Hven, 1576–1597, and the Hven s
 You need [pixi](https://pixi.sh). It installs everything else (Python, Tectonic for LaTeX, PyMuPDF, …).
 
 ```sh
-pixi run build      # first run: downloads the four scanned volumes (~125 MB) into book/
+pixi run build      # first run: downloads the four scanned volumes (~126 MB) into book/
 pixi run serve      # prints the address: http://127.0.0.1:8000, or the next free port
 pixi run check      # links, anchors, page images; every figure of every table is in the HTML
 ```
@@ -33,7 +33,7 @@ Steps on their own: `pixi run fetch` (download and verify the volumes; `python t
 | `tools/check.py` | checks of the built site |
 | `web/` | templates, styles, scripts, fonts, and the prose pages (about, conventions, inventory) |
 
-The scans are not kept in Git. `pixi run fetch` downloads them from the Internet Archive and checks each against the sha256 in `sources/volumes.toml`.
+The scans are not kept in Git. `pixi run fetch` downloads them from the release [`scans-v1`](https://github.com/certik/tycho-notebooks/releases/tag/scans-v1) of this repository, a byte-identical copy, or else from the Internet Archive, and checks each against the sha256 in `sources/volumes.toml`. While the repository is private, the release is reached through the GitHub CLI (`gh`) and your login; without it, the build falls back to the Internet Archive.
 
 ## Contributing
 
