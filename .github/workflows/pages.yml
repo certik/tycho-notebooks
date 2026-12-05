@@ -1,0 +1,84 @@
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pixi
+        uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          pixi-version: latest
+
+      - name: Cache scanned volumes (book/)
+        uses: actions/cache@v4
+        with:
+          path: book
+          key: scans-${{ hashFiles('sources/volumes.toml') }}
+
+      - name: Cache Tectonic TeX bundle
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/Tectonic
+          key: tectonic-${{ runner.os }}-${{ hashFiles('tools/latex/preamble.tex') }}
+          restore-keys: |
+            tectonic-${{ runner.os }}-
+
+      - name: Cache incremental build outputs
+        uses: actions/cache@v4
+        with:
+          path: _build/cache
+          key: build-cache-${{ runner.os }}-${{ hashFiles('transcriptions/**', 'tools/**') }}
+          restore-keys: |
+            build-cache-${{ runner.os }}-
+
+      - name: Build static site
+        run: pixi run build
+
+      - name: Check built site
+        run: pixi run check
+
+      - name: Add .nojekyll
+        run: touch _build/site/.nojekyll
+
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _build/site
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
