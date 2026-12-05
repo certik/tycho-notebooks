@@ -1,6 +1,6 @@
 # Tycho Brahe's observation notebooks
 
-Latin transcriptions of Tycho Brahe's observation logs, the *Thesaurus observationum*, as printed in J. L. E. Dreyer's edition of Tycho's works (*Opera omnia*, vols. X–XIII, Copenhagen 1923–1926). The site built from this repository shows each transcription beside the printed page it comes from, and typesets the page-by-page sections with LaTeX so that each transcribed page can be checked against the scan at a glance.
+Latin transcriptions of Tycho Brahe's observation logs, the *Thesaurus observationum*, as printed in J. L. E. Dreyer's edition of Tycho's works (*Opera omnia*, vols. X–XIII, Copenhagen 1923–1926). The [published site](https://certik.github.io/tycho-notebooks/) built from this repository shows each transcription beside the printed page it comes from, and typesets the page-by-page sections with LaTeX so that each transcribed page can be checked against the scan at a glance.
 
 So far: every Sun and Moon observation made at Hven, 1576–1597, and the Hven solar eclipse of 1598, in 76 documents (with 9 lists of readings to check). The rest of the logs (the planets, the fixed stars, the comets, and the years before and after Hven) is still to be transcribed.
 

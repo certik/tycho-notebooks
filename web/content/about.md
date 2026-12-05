@@ -71,7 +71,7 @@ The four volumes used here were scanned by the **University of Toronto Libraries
 [XI](https://archive.org/details/operaomniaedidit11brahuoft) ·
 [XII](https://archive.org/details/operaomniaedidit12brahuoft) ·
 [XIII](https://archive.org/details/operaomniaedidit13brahuoft).
-A byte-identical copy of the four PDFs is kept with the project's source code. The [volumes page](volumes.html) gives their checksums, the offset between the printed page and the page of the PDF, and a map of every page. On a printed page of Tomus XII, the scan's page is the printed page + 14. Every page marker on this site links to that page in the Internet Archive's reader.
+A byte-identical copy of the four PDFs is kept with the [project's source code on GitHub](https://github.com/certik/tycho-notebooks). The [volumes page](volumes.html) gives their checksums, the offset between the printed page and the page of the PDF, and a map of every page. On a printed page of Tomus XII, the scan's page is the printed page + 14. Every page marker on this site links to that page in the Internet Archive's reader.
 
 The scans of Tomus XIII are binarized, and many small fractions have faded in them; the [notes on readings to check](read/bookXIII_1596_uncertain_readings.html) list them. Another copy of the printed volume would settle most of them.
 
@@ -91,7 +91,7 @@ Cite the edition by volume and printed page: for example *Opera omnia* XII, p. 3
 
 ## Copyright
 
-Tycho's text is in the public domain. Dreyer died in 1926, so his edition is in the public domain in most of the world. The Internet Archive marks the scans *not in copyright*. The transcriptions, the code and this site are released under the MIT licence.
+Tycho's text is in the public domain. Dreyer died in 1926, so his edition is in the public domain in most of the world. The Internet Archive marks the scans *not in copyright*. The transcriptions, the code and this site are released under the MIT licence at [`github.com/certik/tycho-notebooks`](https://github.com/certik/tycho-notebooks).
 
 ## Further reading
 

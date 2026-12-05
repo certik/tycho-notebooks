@@ -21,6 +21,7 @@
     <a href="{{ root }}volumes.html"{% if page_id == "volumes.html" %} aria-current="page"{% endif %}>Volumes</a>
     <a href="{{ root }}conventions.html"{% if page_id == "conventions.html" %} aria-current="page"{% endif %}>How to read</a>
     <a href="{{ root }}about.html"{% if page_id == "about.html" %} aria-current="page"{% endif %}>About</a>
+    <a href="https://github.com/certik/tycho-notebooks">GitHub</a>
   </nav>
   <form class="site-search" action="{{ root }}search.html" role="search">
     <input name="q" type="search" placeholder="Search the Latin" aria-label="Search the transcriptions" autocomplete="off">
@@ -35,7 +36,7 @@
 <footer class="site-footer">
   <p>Transcriptions of Tycho Brahe’s observation logs as printed in <i>Tychonis Brahe Dani Opera omnia</i>, ed. J. L. E. Dreyer, vols. X–XIII (Copenhagen, 1923–1926).
   Scans: <a href="https://archive.org/details/operaomniaedidit10brahuoft">Internet Archive</a>, digitized by the University of Toronto Libraries.</p>
-  <p class="footer-links"><a href="{{ root }}about.html">About this edition</a> · <a href="{{ root }}conventions.html">Transcription conventions</a> · <a href="{{ root }}inventory.html">Inventory of the volumes</a> · Built {{ built }}</p>
+  <p class="footer-links"><a href="{{ root }}about.html">About this edition</a> · <a href="{{ root }}conventions.html">Transcription conventions</a> · <a href="{{ root }}inventory.html">Inventory of the volumes</a> · <a href="https://github.com/certik/tycho-notebooks">Source on GitHub</a> · Built {{ built }}</p>
 </footer>
 <script src="{{ root }}assets/app.js" defer></script>
 {% block scripts %}{% endblock %}
